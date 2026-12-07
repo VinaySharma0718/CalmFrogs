@@ -1,7 +1,5 @@
 # AI Notes
 
-> **Before submitting:** every section below describes things that actually happened while building Calm Frogs. The sections marked ✏️ **must be written by me in my own words**. Delete these notes and the ✏️ prompts when done.
-
 ## Tools I used
 
 - **Claude Code (Claude Opus), in the Claude desktop app.** It wrote most of the code: the React/TypeScript app, the calendar parser, the sync proxy, the music player dock and the 127 automated tests.
@@ -53,15 +51,26 @@
 
 ## What I had to understand myself
 
-✏️ *Write this part yourself. Some questions to answer honestly:*
-- *Which decisions came from me and not the AI? (The mockup, which features mattered from the survey, D2L instead of a generic to-do list, music…)*
-- *Pick one piece of code you can explain without help, for example how a D2L feed link becomes tasks (`/api/ics` → `parseIcs` → `mergeEvents`), or why `min-width: 0` fixed the phone layout. Explain it here in your own words.*
-- *How did you decide whether something the AI showed you was actually right?*
+**The decisions were mine, not the AI's.** Claude wrote the code, but it didn't decide what to build:
+- I gave it my own dashboard mockup and told it to stick to it.
+- Our survey and the counseling interview decided the features. Exams and assignments were the top stressors, so the task manager and D2L sync became the core of the app instead of extra wellness content.
+- I asked for D2L sync because that's where TCU actually posts assignments and exams, and for background music because studying with music is what students already do.
+- I asked for the app to be tested in my own Chrome and for automated tests to be written. That's where almost every bug in this file was found.
+
+**How D2L sync works, start to finish.** I needed to understand this to trust it and to demo it:
+1. D2L (and Google, Outlook, Apple) can give you a private calendar feed link. It's a text file in the iCal format, with one block per event.
+2. The browser isn't allowed to download that file directly from another website, so the app sends the link to its own small server function, `/api/ics`. That function fetches the file and passes it back. It only accepts `https://` links and blocks addresses inside a private network, so nobody can use it to reach things they shouldn't.
+3. `parseIcs` reads the file and decides whether each event is an assignment, an exam or a regular event, based on words like "Due", "Quiz" or "Exam".
+4. `mergeEvents` turns upcoming assignments and exams into tasks. If a due date moves in D2L, the task updates. If I delete a task, it stays deleted on the next sync.
+
+**Why the phone layout broke.** Grid columns in CSS won't get narrower than the longest thing inside them unless you allow it with `min-width: 0`. One long course name was enough to push the whole page wider than a phone screen.
+
+**"It says it works" is not proof.** The AI said the music presets were verified, and one of them didn't play. I learned to check results the way a user would: press play, click the button, compare two screens that should agree.
 
 ## What I'd do differently
 
-✏️ *Write this part yourself. Some starting points that came out of this project:*
-- *Test on a phone-sized screen from the start, not at the end.*
-- *Don't accept "verified" from the AI. Press play, click the button, compare the two screens.*
-- *Ask for tests earlier, so bugs like the bell label get caught before a walkthrough.*
-- *Anything about how you'd write your prompts or plan the project differently.*
+- **Test on a phone-sized screen from day one.** Three pages scrolled sideways on a phone, and nobody noticed until the end because everything was built on a laptop screen.
+- **Ask for tests while building, not after.** The bell bug ("Due tomorrow" for something due in two days) would have been caught as soon as it was written if there had been a test for the date labels.
+- **Never take "verified" at face value.** I'd ask the AI *how* it checked something. "The ID exists" and "it plays" are different checks.
+- **Don't hard-code things that expire.** A YouTube live stream gets a new ID when it restarts. Playlists and saved links are safer.
+- **Build in smaller steps and check each one.** Big requests ("make it crazy good", D2L sync, music, all at once) produced a lot of code quickly, which made it harder to spot what was wrong. Smaller requests with a check after each would have caught problems earlier.
