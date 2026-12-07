@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  /* let grid cells shrink so long text truncates instead of widening the page */
+  .grid > * { min-width: 0; }
+  body {
+    @apply bg-[#F4EEFB] text-slate-800 antialiased font-sans;
+  }
+  .dark body { @apply bg-[#160c22] text-frog-100; }
+  h1, h2, h3 { @apply font-display; }
+  .font-display { font-variation-settings: 'SOFT' 50; letter-spacing: -0.01em; }
+  ::selection { @apply bg-frog-200 text-frog-900; }
+}
+
+@layer utilities {
+  .focus-ring { @apply focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-frog-300/70 dark:focus-visible:ring-frog-600/70; }
+  .bg-pond {
+    background-image:
+      radial-gradient(ellipse at 15% 0%, rgba(233, 221, 247, 0.9), transparent 55%),
+      radial-gradient(ellipse at 90% 10%, rgba(184, 216, 176, 0.35), transparent 50%);
+  }
+  .dark .bg-pond {
+    background-image:
+      radial-gradient(ellipse at 15% 0%, rgba(113, 54, 168, 0.25), transparent 55%),
+      radial-gradient(ellipse at 90% 10%, rgba(111, 167, 101, 0.10), transparent 50%);
+  }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .scrollbar-none { scrollbar-width: none; }
+}
+
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+/* Sequential heat scale (one hue, light→dark on light surfaces; dim→bright on dark surfaces) */
+.heat-1 { background: #E9DDF7; } .heat-2 { background: #D4BDEE; } .heat-3 { background: #B48DDD; } .heat-4 { background: #7136A8; } .heat-5 { background: #45206D; }
+.dark .heat-1 { background: #3A2356; } .dark .heat-2 { background: #563084; } .dark .heat-3 { background: #7A45B3; } .dark .heat-4 { background: #A578D6; } .dark .heat-5 { background: #D6BDF3; }
