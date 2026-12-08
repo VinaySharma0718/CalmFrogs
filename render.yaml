@@ -1,0 +1,12 @@
+# Render Blueprint: one free web service that serves the app and the /api/ics calendar-sync function.
+services:
+  - type: web
+    name: calmfrogs
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
