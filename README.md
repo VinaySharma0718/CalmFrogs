@@ -2,6 +2,8 @@
 
 A stress-management web app that helps TCU students turn stress into energy by breaking down assignments, focusing, tracking mood, and finding real campus support.
 
+**Live demo:** https://calmfrogs.onrender.com (free hosting: the first visit after a quiet period can take up to a minute to wake up)
+
 ## What it does
 
 College students say exams and assignments are their biggest stressors, and most have 30 minutes or less a day to deal with stress. Calm Frogs puts the tools for that in one place:
